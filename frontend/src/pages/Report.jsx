@@ -173,22 +173,27 @@ export default function Report() {
       {/* GRAFIK */}
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Bar Chart – Pendapatan Servis Per Bulan */}
-        <div className="rounded-3xl border border-white/10 bg-white/5 p-6 lg:col-span-2">
-          <div className="mb-8 flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-white">Pendapatan Servis Per Bulan</h2>
+        <div className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6 lg:col-span-2">
+          <div className="mb-6 sm:mb-8 flex items-center justify-between">
+            <h2 className="text-lg sm:text-xl font-semibold text-white">Pendapatan Servis Per Bulan</h2>
             <span className="text-sm text-zinc-400">{new Date().getFullYear()}</span>
           </div>
-          <div className="flex h-[220px] items-end justify-between gap-2 mt-4">
+          <div className="mt-4 flex h-[160px] sm:h-[200px] items-end gap-1 sm:gap-2 overflow-hidden">
             {barChart.map((item, index) => (
-              <div key={index} className="group flex w-full flex-col items-center gap-2">
-                <span className="text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
-                  {item.nilai > 0 ? `Rp ${(item.nilai / 1000).toFixed(0)}K` : "0"}
+              <div key={index} className="group flex min-w-0 flex-1 flex-col items-center gap-1">
+                <span className="hidden text-[9px] text-white opacity-0 transition-opacity group-hover:opacity-100 sm:block">
+                  {item.nilai > 0 ? `${(item.nilai / 1000).toFixed(0)}K` : "0"}
                 </span>
                 <div
-                  style={{ height: `${Math.round((item.nilai / maxBar) * 180)}px`, minHeight: item.nilai > 0 ? "4px" : "0px" }}
-                  className="w-full max-w-[40px] rounded-t-lg bg-gradient-to-t from-zinc-800 to-[#F24822] transition-all duration-300 group-hover:to-[#ff613d]"
+                  style={{ height: `${Math.round((item.nilai / maxBar) * 140)}px`, minHeight: item.nilai > 0 ? "4px" : "0px" }}
+                  className="w-full rounded-t-md bg-gradient-to-t from-zinc-800 to-[#F24822] transition-all duration-300 group-hover:to-[#ff613d]"
                 />
-                <span className="text-xs font-medium text-zinc-400">{item.bulan}</span>
+                <span className="block text-[8px] font-medium text-zinc-400 sm:hidden">
+                  {item.bulan.slice(0, 1)}
+                </span>
+                <span className="hidden text-[10px] font-medium text-zinc-400 sm:block">
+                  {item.bulan.slice(0, 3)}
+                </span>
               </div>
             ))}
           </div>

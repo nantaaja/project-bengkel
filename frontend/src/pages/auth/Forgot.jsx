@@ -2,85 +2,58 @@ import { Link } from "react-router-dom";
 
 export default function Forgot() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-black p-4 sm:p-8 font-sans">
-      <div className="w-full max-w-5xl bg-[#333333] rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] border border-[#2a2a2a]">
-        
-        {/* Left Side - Image Background */}
-        <div className="hidden md:flex md:w-1/2 relative flex-col justify-center items-center p-10 overflow-hidden">
-          <img
-            src="/img/bg-bengkel.jpg"
-            alt="Background Bengkel"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/80 mix-blend-multiply"></div>
-          <div className="relative z-10 text-center flex flex-col items-center">
-            <h2 className="text-4xl font-extrabold mb-4 text-white tracking-wide drop-shadow-md">
-              Bengkel App
-            </h2>
-            <p className="text-gray-300 max-w-xs text-sm leading-relaxed drop-shadow">
-              Solusi terbaik untuk manajemen bengkel Anda. Kelola pelanggan,
-              order, dan layanan dengan mudah.
+    <div className="flex min-h-screen w-full items-center justify-center bg-black p-4 font-sans">
+      <div className="flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#2a2a2a] bg-[#333333] shadow-2xl md:flex-row md:min-h-[480px]">
+
+        {/* KIRI */}
+        <div className="relative hidden flex-col items-center justify-center overflow-hidden p-10 md:flex md:w-1/2">
+          <img src="/img/bg-bengkel.jpg" alt="Background Bengkel" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-black/80" />
+          <div className="relative z-10 flex flex-col items-center text-center">
+            <img src="/img/logo-bengkel.png" alt="logo" className="mb-6 w-40 drop-shadow-lg" />
+            <h2 className="mb-3 text-3xl font-extrabold tracking-wide text-white drop-shadow-md">Bengkel App</h2>
+            <p className="max-w-xs text-sm leading-relaxed text-gray-300">
+              Solusi terbaik untuk manajemen bengkel Anda. Kelola pelanggan, order, dan layanan dengan mudah.
             </p>
           </div>
         </div>
 
-        {/* Right Side - Form Forgot Password */}
-        <div className="w-full md:w-1/2 flex flex-col items-center justify-center p-8 sm:p-12 relative">
-          <div className="w-full max-w-sm flex-grow flex flex-col justify-center">
-            
-            <div className="mb-8 text-left">
-              <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">
-                Forgot Password?
-              </h2>
-              <p className="text-gray-400 text-sm">
-                Enter your email address and we'll send you a link to reset your password.
+        {/* KANAN */}
+        <div className="flex w-full flex-col items-center justify-center p-6 sm:p-10 md:w-1/2">
+          <div className="mb-6 flex flex-col items-center md:hidden">
+            <img src="/img/logo-bengkel.png" alt="logo" className="w-32" />
+          </div>
+
+          <div className="w-full max-w-sm">
+            <div className="mb-7 text-left">
+              <h2 className="mb-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">Forgot Password? 🔑</h2>
+              <p className="text-sm text-gray-400">
+                Masukkan email Anda dan kami akan mengirimkan link untuk mereset password.
               </p>
             </div>
 
-            <form className="space-y-5">
+            <form className="space-y-4">
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-300 mb-1.5"
-                >
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  className="w-full px-4 py-3 bg-black/40 border border-[#444] rounded-xl focus:ring-4 focus:ring-[#F24822]/20 focus:border-[#F24822] outline-none transition-all shadow-sm placeholder-gray-500 text-white text-sm"
-                  placeholder="you@example.com"
-                />
+                <label className="mb-1.5 block text-sm font-semibold text-gray-300">Email Address</label>
+                <input type="email" required placeholder="you@example.com"
+                  className="w-full rounded-xl border border-[#444] bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none focus:border-[#F24822] focus:ring-4 focus:ring-[#F24822]/20" />
               </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full bg-[#F24822] hover:bg-[#d63f1e] active:bg-[#b9361a] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 shadow-lg shadow-[#F24822]/20 flex items-center justify-center text-sm"
-                >
-                  Send Reset Link
-                </button>
-              </div>
+              <button type="submit"
+                className="mt-2 w-full rounded-xl bg-[#F24822] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#F24822]/20 transition-all hover:bg-[#d63f1e] active:bg-[#b9361a]">
+                Send Reset Link
+              </button>
             </form>
 
-            <div className="mt-8 text-center text-sm text-gray-400">
+            <p className="mt-7 text-center text-sm text-gray-400">
               Ingat password Anda?{" "}
-              <Link
-                to="/login"
-                className="text-[#F24822] hover:opacity-80 font-bold transition-colors"
-              >
+              <Link to="/login" className="font-bold text-[#F24822] hover:opacity-80 transition-colors">
                 Kembali ke Login
               </Link>
-            </div>
-          </div>
-
-          <div className="mt-10 text-center w-full">
-            <p className="text-xs font-medium text-gray-500 tracking-wide">
-              © 2026 Bengkel Twin Motor. All rights reserved.
             </p>
           </div>
-        </div>
 
+          <p className="mt-10 text-xs text-gray-500">© 2026 Bengkel Twin Motor. All rights reserved.</p>
+        </div>
       </div>
     </div>
   );

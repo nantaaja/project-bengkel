@@ -11,10 +11,25 @@ class LaporanOwnerController extends Controller
 {
     public function index()
     {
-        $now        = now();
-        $bulan      = $now->month;
-        $tahun      = $now->year;
         $bulanLabel = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+        // ── PERIODE ACUAN "BULAN INI" ─────────────────────────────────────
+        // Data statistik mengacu pada bulan servis "Selesai" TERBARU yang ada
+        // di database (bukan selalu tanggal server sekarang). Ini membuat
+        // dashboard tetap dinamis & tidak menampilkan 0 saat data seed/latihan
+        // berada di bulan yang berbeda dari tanggal server saat ini.
+        $servisTerbaru = Service::where('status', 'Selesai')
+            ->orderByDesc('tanggal_servis')
+            ->first();
+
+        if ($servisTerbaru) {
+            $referensi = \Carbon\Carbon::parse($servisTerbaru->tanggal_servis);
+            $bulan     = $referensi->month;
+            $tahun     = $referensi->year;
+        } else {
+            $bulan = now()->month;
+            $tahun = now()->year;
+        }
 
         // ── KARTU 1: Total Pendapatan Bulan Ini ──────────────────────────
         // Pendapatan = total_biaya dari servis Selesai bulan ini
@@ -132,6 +147,7 @@ class LaporanOwnerController extends Controller
         return response()->json([
             'success' => true,
             'data' => [
+                'periode' => $bulanLabel[$bulan - 1] . ' ' . $tahun,
                 'stats' => [
                     'total_pendapatan_bulan_ini' => (float) $totalPendapatanBulanIni,
                     'keuntungan_bersih'          => (float) $keuntunganBersih,

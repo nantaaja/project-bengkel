@@ -24,6 +24,9 @@ class DashboardController extends Controller
         // Total semua sparepart yang terdaftar
         $totalSparepart = Sparepart::count();
 
+        // Total semua pelayanan servis yang terdaftar
+        $totalServis = Service::count();
+
         // Barang masuk bulan ini → jumlah sparepart yang tanggal_masuk-nya bulan ini
         $jumlahBarangMasuk = Sparepart::whereMonth('tanggal_masuk', $bulanIni)
             ->whereYear('tanggal_masuk', $tahunIni)
@@ -106,6 +109,7 @@ class DashboardController extends Controller
             'data' => [
                 'stats' => [
                     'total_sparepart' => $totalSparepart,
+                    'total_servis'    => $totalServis,
                     'barang_masuk'    => $jumlahBarangMasuk,
                     'barang_keluar'   => (int) $jumlahBarangKeluar,
                 ],

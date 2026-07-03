@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
-import { LuPackage, LuArrowDownToLine, LuArrowUpFromLine } from "react-icons/lu";
+import { LuPackage, LuWrench } from "react-icons/lu";
 import dashboardService from "../services/dashboardService";
 
 export default function Dashboard() {
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [stats, setStats] = useState({ total_sparepart: 0, barang_masuk: 0, barang_keluar: 0 });
-  const [stockChart, setStockChart] = useState([]);
+  const [error, setError]     = useState(null);
+  const [stats, setStats]     = useState({ total_sparepart: 0, total_servis: 0 });
+  const [stockChart, setStockChart]       = useState([]);
   const [priorityStock, setPriorityStock] = useState([]);
-  const [barangMasukTerbaru, setBarangMasukTerbaru] = useState([]);
+  const [barangMasukTerbaru, setBarangMasukTerbaru]   = useState([]);
   const [barangKeluarTerbaru, setBarangKeluarTerbaru] = useState([]);
 
   useEffect(() => {
@@ -32,16 +32,18 @@ export default function Dashboard() {
     fetchDashboard();
   }, []);
 
-  const statCards = [
-    { title: "Total Sparepart", total: stats.total_sparepart, subtitle: "Semua Sparepart Terdaftar", icon: <LuPackage size={24} />, active: true },
-    { title: "Barang Masuk",    total: stats.barang_masuk,    subtitle: "Bulan ini", icon: <LuArrowDownToLine size={24} /> },
-    { title: "Barang Keluar",   total: stats.barang_keluar,   subtitle: "Bulan ini", icon: <LuArrowUpFromLine size={24} /> },
-  ];
-
   const maxStock = Math.max(...stockChart.map((i) => i.total), 1);
 
-  if (loading) return <div className="flex h-full items-center justify-center p-6"><p className="text-zinc-400">Memuat data dashboard...</p></div>;
-  if (error)   return <div className="flex h-full items-center justify-center p-6"><p className="text-red-400">{error}</p></div>;
+  if (loading) return (
+    <div className="flex h-full items-center justify-center p-6">
+      <p className="text-zinc-400">Memuat data dashboard...</p>
+    </div>
+  );
+  if (error) return (
+    <div className="flex h-full items-center justify-center p-6">
+      <p className="text-red-400">{error}</p>
+    </div>
+  );
 
   return (
     <div className="p-3 sm:p-6">
@@ -51,51 +53,74 @@ export default function Dashboard() {
           <h1 className="text-2xl sm:text-4xl font-semibold text-white">Dashboard</h1>
           <p className="mt-1 text-sm sm:text-base text-zinc-400">Berikut ringkasan data secara keseluruhan</p>
         </div>
-        <button className="self-start h-11 rounded-xl border border-white/10 bg-white/10 px-4 text-sm text-zinc-300">
+        <button className="self-start h-10 rounded-xl border border-white/10 bg-white/10 px-4 text-sm text-zinc-300">
           Month
         </button>
       </div>
 
-      {/* CARD STATISTIK */}
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
-        {statCards.map((item, index) => (
-          <div
-            key={index}
-            className={`overflow-hidden rounded-3xl border border-white/10 ${item.active ? "bg-orange-600" : "bg-white/10"}`}
-          >
-            <div className="p-5 sm:p-6">
-              <div className="flex items-start gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-black">
-                  {item.icon}
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-lg sm:text-2xl font-bold text-white leading-tight">{item.title}</h2>
-                  <h1 className="mt-1 text-4xl sm:text-5xl font-bold text-white">{item.total}</h1>
-                  <p className="mt-1 text-sm text-zinc-200">{item.subtitle}</p>
-                </div>
+      {/* CARDS — Total Sparepart & Total Pelayanan Servis */}
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        {/* Total Sparepart */}
+        <div className="w-full overflow-hidden rounded-3xl border border-white/10 bg-orange-600">
+          <div className="p-5 sm:p-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-white text-black">
+                <LuPackage size={26} />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-2xl font-bold text-white">Total Sparepart</h2>
+                <h1 className="mt-1 text-4xl sm:text-6xl font-bold text-white">{stats.total_sparepart}</h1>
+                <p className="mt-1 text-sm text-orange-100">Semua Sparepart Terdaftar</p>
               </div>
             </div>
-            <div className="bg-white/10 px-6 py-3 text-sm text-zinc-200">Lihat Semua</div>
           </div>
-        ))}
+        </div>
+
+        {/* Total Pelayanan Servis */}
+        <div className="w-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-800">
+          <div className="p-5 sm:p-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-white text-black">
+                <LuWrench size={26} />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-2xl font-bold text-white">Total Pelayanan Servis</h2>
+                <h1 className="mt-1 text-4xl sm:text-6xl font-bold text-white">{stats.total_servis}</h1>
+                <p className="mt-1 text-sm text-zinc-400">Semua Servis Terdaftar</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* CHART + PRIORITAS */}
       <div className="mt-4 sm:mt-5 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2">
-        {/* CHART RINGKASAN STOK */}
+        {/* BAR CHART RINGKASAN STOK */}
         <div className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5">
-          <div className="flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between">
             <h2 className="text-lg sm:text-xl text-white">Ringkasan Stok</h2>
-            <button className="h-10 rounded-xl bg-white/10 px-4 text-sm text-zinc-300">Month</button>
+            <span className="text-sm text-zinc-400">{new Date().getFullYear()}</span>
           </div>
-          <div className="mt-6 flex h-[200px] sm:h-[250px] items-end justify-between gap-1 sm:gap-3">
+
+          <div className="flex h-[160px] sm:h-[200px] items-end gap-1 overflow-hidden">
             {stockChart.map((item, index) => (
-              <div key={index} className="flex w-full flex-col items-center gap-1 sm:gap-2">
+              <div key={index} className="group flex min-w-0 flex-1 flex-col items-center gap-1">
+                <span className="hidden text-[9px] text-white opacity-0 transition-opacity group-hover:opacity-100 sm:block">
+                  {item.total > 0 ? item.total : "0"}
+                </span>
                 <div
-                  style={{ height: `${Math.round((item.total / maxStock) * 190)}px`, minHeight: item.total > 0 ? "4px" : "0px" }}
-                  className="w-full bg-gradient-to-t from-zinc-800 to-white"
+                  style={{
+                    height: `${Math.round((item.total / maxStock) * 140)}px`,
+                    minHeight: item.total > 0 ? "4px" : "0px",
+                  }}
+                  className="w-full rounded-t-md bg-gradient-to-t from-zinc-800 to-orange-500 transition-all group-hover:to-orange-400"
                 />
-                <span className="text-[9px] sm:text-xs text-zinc-400">{item.month}</span>
+                <span className="block text-[8px] font-medium text-zinc-400 sm:hidden">
+                  {item.month.slice(0, 1)}
+                </span>
+                <span className="hidden text-[10px] font-medium text-zinc-400 sm:block">
+                  {item.month.slice(0, 3)}
+                </span>
               </div>
             ))}
           </div>
@@ -103,18 +128,17 @@ export default function Dashboard() {
 
         {/* PRIORITAS STOK */}
         <div className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5">
-          <div className="flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg sm:text-xl text-white">Prioritas Stok</h2>
-            <button className="text-sm text-zinc-400">Lihat Semua</button>
           </div>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[400px]">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[340px]">
               <thead className="text-sm text-zinc-400">
                 <tr>
-                  <th className="pb-4 text-left">Sparepart</th>
-                  <th className="pb-4 text-left">Stok</th>
-                  <th className="pb-4 text-left">Min</th>
-                  <th className="pb-4 text-left">Status</th>
+                  <th className="pb-3 text-left">Sparepart</th>
+                  <th className="pb-3 text-left">Stok</th>
+                  <th className="pb-3 text-left">Min</th>
+                  <th className="pb-3 text-left">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -124,18 +148,18 @@ export default function Dashboard() {
                   priorityStock.map((item) => (
                     <tr key={item.id} className="border-t border-white/10">
                       <td className="py-3">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-zinc-400">
-                            <LuPackage size={18} />
+                        <div className="flex items-center gap-2">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-zinc-400">
+                            <LuPackage size={16} />
                           </div>
                           <div className="min-w-0">
-                            <h3 className="text-sm font-medium text-white truncate">{item.name}</h3>
+                            <h3 className="truncate text-sm font-medium text-white">{item.name}</h3>
                             <p className="text-xs text-zinc-500">{item.code}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="text-white text-sm">{item.stock}</td>
-                      <td className="text-white text-sm">{item.minimum}</td>
+                      <td className="text-sm text-white">{item.stock}</td>
+                      <td className="text-sm text-white">{item.minimum}</td>
                       <td>
                         <span className={`rounded-full px-2 py-1 text-xs ${item.status === "Kritis" ? "bg-red-500/20 text-red-400" : "bg-green-500/20 text-green-400"}`}>
                           {item.status}
@@ -150,22 +174,19 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* BARANG MASUK & KELUAR */}
+      {/* BARANG MASUK & KELUAR TERBARU */}
       <div className="mt-4 sm:mt-5 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2">
         {/* BARANG MASUK */}
         <div className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl text-white">Barang Masuk Terbaru</h2>
-            <button className="text-sm text-zinc-400">Lihat Semua</button>
-          </div>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[380px]">
+          <h2 className="mb-4 text-lg sm:text-xl text-white">Barang Masuk Terbaru</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[320px]">
               <thead className="text-sm text-zinc-400">
                 <tr>
-                  <th className="pb-4 text-left">Tanggal</th>
-                  <th className="pb-4 text-left">No. Transaksi</th>
-                  <th className="pb-4 text-left">Supplier</th>
-                  <th className="pb-4 text-left">Total</th>
+                  <th className="pb-3 text-left">Tanggal</th>
+                  <th className="pb-3 text-left">No. Transaksi</th>
+                  <th className="pb-3 text-left">Supplier</th>
+                  <th className="pb-3 text-left">Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -188,18 +209,15 @@ export default function Dashboard() {
 
         {/* BARANG KELUAR */}
         <div className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl text-white">Barang Keluar Terbaru</h2>
-            <button className="text-sm text-zinc-400">Lihat Semua</button>
-          </div>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[380px]">
+          <h2 className="mb-4 text-lg sm:text-xl text-white">Barang Keluar Terbaru</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[320px]">
               <thead className="text-sm text-zinc-400">
                 <tr>
-                  <th className="pb-4 text-left">Tanggal</th>
-                  <th className="pb-4 text-left">No. Transaksi</th>
-                  <th className="pb-4 text-left">Tujuan</th>
-                  <th className="pb-4 text-left">Total</th>
+                  <th className="pb-3 text-left">Tanggal</th>
+                  <th className="pb-3 text-left">No. Transaksi</th>
+                  <th className="pb-3 text-left">Tujuan</th>
+                  <th className="pb-3 text-left">Total</th>
                 </tr>
               </thead>
               <tbody>
